@@ -323,6 +323,8 @@ The first probing notebook is kept for the record; it motivated the redesign abo
 
 **Relation.** The relation probe never clears the text baseline by much (gain +0.057), so the model's insides add little over the question for relation; this matches the later absence of any component-level relation signature (reports 03–05).
 
+**Exact numbers of the first (superseded) pooled-image probe.** Peak balanced accuracy by type: object 0.535 (layer 7, range 0.474–0.535), attribute 0.560 (layer 28, range 0.510–0.560), relation 0.638 (layer 18, range 0.545–0.638). Bootstrap and permutation checks put the relation robustness means at 0.547–0.587 against null bands of about 0.49–0.51, so relation was above chance from layer 4, but layer 0 already scored 0.563 for relation, before any transformer layer ran (the question-blind positions), the Reefknot multiple-choice labels were wrong, and the minority-class counts differed (319 object vs 1,041 relation), which can fake a ranking between types. The numbers are kept only as a baseline to beat. A cross-source duplicate-image check found 5 negligible POPE/Reefknot matches and none involving AMBER. After the convergence fix (660 fits, none unconverged, about 28 minutes), Reefknot's lead over the text baseline grew from 1.3 points to 3.8–5.7 points: unconverged fits had been underselling the signal. The max-over-layers permutation test used 25 shuffles, so its p-value is at the floor 1/26 = 0.0385 for every group and should not be quoted as a precise p-value.
+
 ---
 
 ## 10. Conclusions

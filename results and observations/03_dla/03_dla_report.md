@@ -311,6 +311,8 @@ Top-20 overlap of components (ranked by absolute logit contribution) between att
 
 **Open caveat.** The gate is at 56% of depth in LLaVA and 82% in Qwen/InternVL3. With one independent family we cannot say whether the shift comes from the language model or the training recipe.
 
+**InternVL3 collection and token handling (from the Stage 1–2 report).** InternVL3 was subsampled because it is slow (about 4.65 s per question, about 9 hours for 7,003 questions) and uses many image tokens (256 per tile, up to 3,328 per image); the selection kept every false-yes row, 60% and 40% of the true-yes and true-no controls, and no false-no sample. Worst reconstruction error 0.026 logits. For Reefknot (lower-case answers) the Yes/No direction averages the Yes/yes and No/no unembeddings; the top-1 answer agrees with the sign of the averaged gap on 98.7% of in-pair rows. Applying the final norm twice on Qwen and InternVL3 (whose last hidden state is already post-norm) gives errors of 13–17 instead of 0.0156.
+
 ---
 
 ## 10. Conclusions

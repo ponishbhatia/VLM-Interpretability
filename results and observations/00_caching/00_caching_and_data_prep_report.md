@@ -176,6 +176,10 @@ One forward pass over the real question (no generation) stores, for every questi
 
 **Why was Reefknot enlarged?** The stated reason is that relation had too few false yes answers; the stored outputs do not print the post-enlargement breakdown (see §9).
 
+**Related work and how this project differs (from the Stage 1–2 report).** The closest work is Jiang et al. (arXiv 2410.02762), which projects image-token states to vocabulary space with the logit lens to get a per-object confidence (real objects score higher than hallucinated ones) and edits image features by subtracting a hallucination direction; it is object-only and shows attributes only qualitatively. Other neighbours: *Towards Interpreting Visual Information Processing in VLMs* (ICLR 2025: LLaVA-1.5 image tokens become object-readable in the later middle layers, about 19–26), *Devils in Middle Layers of Large VLMs* (arXiv 2411.16724, an attention-based lens with the same middle-layer finding), EmbedLens (visual-token pruning by nearest-neighbour classification, a different goal), and the Dual-Pathway paper (arXiv 2605.13156; noise corruption of visual embeddings with a clean–corrupt–patch design on POPE objects; its design is the template for the ATP stage). Our additions are attribute and relation targets, probes with proper baselines, cross-model DLA with a confidence-matched control, and causal localisation. Reading for the causal stages: Nanda's activation- and attribution-patching posts, AtP* (Kramár et al. 2024), Zhang and Nanda on patching best practice; Elhage et al. replaced an introductory transformer explainer on the reading list because the residual-stream framing is what DLA rests on. Llama-3.2-11B-Vision was named as a possible third, independent family if time allowed; it was not run.
+
+**Two design details.** AMBER contains twin questions on one image that differ by one word (for example green vs blue grass), which is why splits are by image. The Reefknot enlargement added 4,262 yes/no questions (500 → 2,500 images).
+
 ---
 
 ## 8. Conclusions
